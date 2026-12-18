@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mansa Música</title>
+<style>
+:root{--bg:#0c0c0c;--gr:#1d1c1b;--bo:#4a0c1b;--cr:#e3e2dd;--mo:#e3a72f;--mu:#9b9892}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--cr);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:2px solid var(--mo);outline-offset:2px}
+h1,h2,h3,.lg{font-family:"Arial Black",Impact,sans-serif;font-weight:900;letter-spacing:-.04em;line-height:1}
+.w{max-width:1040px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:clamp(34px,8vw,56px)}h2{font-size:clamp(22px,5vw,30px)}
+.sec{margin-top:48px}.hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.mas{color:var(--mo);font-weight:700;font-size:14px;text-decoration:none;background:none;border:0;cursor:pointer}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(12,12,12,.92);backdrop-filter:blur(8px)}
+.lg{display:block;margin-left:-8px}.lg img{height:46px;width:auto;display:block}
+.bg{background:none;border:0;font-size:28px;cursor:pointer;padding:4px 8px}
+nav{position:fixed;inset:0;background:var(--bo);z-index:8;display:none;flex-direction:column;justify-content:center;padding:32px;gap:18px}
+nav.on{display:flex}nav a{font:900 clamp(36px,10vw,64px)/1 "Arial Black",Impact,sans-serif;letter-spacing:-.04em;text-decoration:none}
+nav a:hover{color:var(--mo)}nav button{position:absolute;right:20px;top:16px;font-size:34px;background:none;border:0;cursor:pointer}
+.v{display:none}.v.on{display:block}
+.hero{position:relative;height:min(72vh,560px);overflow:hidden;background:var(--bg);margin-top:-1px}
+.hero:before,.hero:after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
+.hero:before{top:0;height:70px;background:linear-gradient(var(--bg),transparent)}
+.hero:after{bottom:0;height:140px;background:linear-gradient(transparent,var(--bg))}
+.tr{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.tr::-webkit-scrollbar{display:none}
+.sl{flex:none;width:100%;position:relative;scroll-snap-align:start;display:block;overflow:hidden}
+.sl:before{content:"";position:absolute;inset:-30px;background:var(--b) center/cover;filter:blur(28px) brightness(.45)}
+.sl img{position:relative;width:100%;height:100%;object-fit:cover}.sl img.fb{object-fit:contain}
+.sl div{position:absolute;left:0;right:0;bottom:0;padding:80px 20px 80px;background:linear-gradient(transparent,rgba(12,12,12,.55))}
+.sl small{color:var(--mo);font-weight:700}.sl h2{margin-top:6px;max-width:640px}
+.dots{position:absolute;z-index:3;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.dots b{width:8px;height:8px;border-radius:50%;background:#fff5;cursor:pointer}.dots b.on{background:var(--mo)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:18px;scrollbar-width:none}
+.chip{border:0;background:var(--gr);padding:8px 16px;border-radius:99px;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--cr);color:#000}
+.cal{background:var(--gr);border-radius:12px;padding:16px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700}
+.ch button{background:none;border:0;font-size:22px;cursor:pointer;padding:2px 14px}
+.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.wd{color:var(--mu);font-size:12px;text-align:center}
+.dy{min-height:60px;border-radius:8px;border:0;background:none;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px}
+.dy.has{cursor:pointer;background:#0c0c0c}.dy.has:hover,.dy.sel{box-shadow:inset 0 0 0 2px var(--mo)}
+.dy.td{font-weight:800;color:var(--mo)}.dy.td.has{color:inherit}
+.dy i{font-style:normal;font-size:10px;font-weight:700;color:#000;background:var(--mo);border-radius:99px;padding:1px 7px;white-space:nowrap}
+@media(max-width:520px){.dy i span{display:none}.dy{min-height:52px}}
+.dl{margin-top:14px}
+.row{display:flex;gap:14px;align-items:center;padding:8px;border-radius:8px;cursor:pointer;width:100%;background:none;border:0;text-align:left}
+.row:hover{background:var(--gr)}
+.dt{width:56px;height:56px;border-radius:6px;background:var(--bo);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;flex:none}
+.dt small,.bd small{font-size:12px;color:var(--mo)}.dt b,.bd b{font-size:22px}
+.row strong{display:block}.row span,.cd span,.emp{color:var(--mu);font-size:14px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}.rail .cd{flex:none;width:200px;scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px 14px}
+.cd{background:none;border:0;text-align:left;cursor:pointer;color:inherit}
+.im{position:relative;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(160deg,var(--bo),#1a0309) center/cover;overflow:hidden}
+.bd{position:absolute;left:10px;top:10px;background:var(--cr);color:var(--bo);border-radius:6px;padding:4px 10px;text-align:center;line-height:1.1}
+.bd small{display:block;color:var(--bo);font-weight:700}
+.mc{position:absolute;left:0;bottom:12px;background:var(--mo);color:#000;font-weight:800;font-size:12px;padding:3px 10px}
+.cd strong{display:block;margin-top:10px}.cd span{display:block}
+.nw{text-decoration:none;display:block}.nw .im{aspect-ratio:4/5}.nw strong{display:block;margin-top:8px;font-size:15px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:760px){.g4{grid-template-columns:repeat(2,1fr)}}
+.md{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:9}.md.on{display:flex}
+.sh{background:#121212;width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:16px 16px 0 0}
+@media(min-width:600px){.md{align-items:center}.sh{border-radius:16px}}
+.hr{aspect-ratio:4/3;position:relative;background:linear-gradient(160deg,var(--bo),#1a0309) center/cover}
+.x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;cursor:pointer}
+.inf{padding:20px 20px 28px}.inf h3{font-size:clamp(28px,8vw,38px)}
+.tag{display:inline-block;background:var(--mo);color:#000;font-weight:800;padding:3px 12px;margin-top:14px;font-size:14px}
+.meta{color:var(--mu);margin-top:14px}.meta a{color:var(--cr);font-weight:600}
+.buy{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px solid #2e2e2e;border-radius:12px;padding:14px 16px;margin-top:22px}
+.btn{background:var(--mo);color:#000;padding:10px 20px;border-radius:99px;font-weight:800;text-decoration:none;white-space:nowrap}
+footer{max-width:1040px;margin:0 auto;padding:8px 16px 40px;color:var(--mu);font-size:14px}
+.rs{display:flex;gap:22px;margin-bottom:18px}.rs a{color:var(--cr);display:block}.rs a:hover{color:var(--mo)}.rs svg{width:24px;height:24px;display:block}
+.ct{max-width:620px}.ct p{margin-top:18px;font-size:18px;line-height:1.55}
+</style></head><body>
+<header><a class="lg" href="#inicio" aria-label="Mansa Música"><img src="logo.svg" alt="Mansa Música"></a><button class="bg" id="mb" aria-label="Menú">☰</button></header>
+<nav id="nv"><button id="nc" aria-label="Cerrar">×</button><a href="#inicio">Inicio</a><a href="#agenda">Agenda</a><a href="#novedades">Novedades</a><a href="#contacto">Contacto</a></nav>
+
+<main>
+<section class="v" id="v-inicio">
+ <div class="hero"><div class="tr" id="hero"></div><div class="dots" id="dots"></div></div>
+ <div class="w">
+  <div class="sec" style="margin-top:8px"><div class="hd"><h2>Eventos en Mendoza</h2></div>
+   <div class="cal calbox"></div><div class="dl"></div>
+   <p style="margin-top:14px"><a class="mas" href="#agenda">VER AGENDA COMPLETA ›</a></p></div>
+  <div class="sec"><div class="hd"><h2>Novedades</h2><a class="mas" href="#novedades">Ver más ›</a></div><div class="g4" id="nh"></div></div>
+ </div>
+</section>
+
+<section class="v" id="v-agenda"><div class="w">
+ <h1>Agenda de eventos</h1><div class="chips" id="chips"></div>
+ <div class="sec" style="margin-top:32px"><div class="hd"><h2 id="t1">Destacados</h2></div><div id="wk"></div></div>
+ <div class="sec"><div class="cal calbox"></div><div class="dl"></div></div>
+ <div class="sec"><div class="hd"><h2>Todos los eventos</h2><button class="mas" id="mr"></button></div><div class="grid" id="all"></div></div>
+</div></section>
+
+<section class="v" id="v-novedades"><div class="w"><h1>Novedades</h1><div class="g4" id="na" style="margin-top:28px"></div></div></section>
+
+<section class="v" id="v-contacto"><div class="w ct"><h1>Contacto</h1>
+ <p><b>Tu nombre</b></p>
+ <p>Acá contá tu historia: quién sos, cómo nació Mansa Música y qué busca el proyecto.</p>
+ <p><a class="mas" href="mailto:tu@mail.com" style="font-size:18px">tu@mail.com</a></p></div></section>
+</main>
+<footer><div class="rs" id="rs"></div>© 2027 Mansa Música</footer>
+<div class="md" id="md"><div class="sh" id="sh"></div></div>
+
+<script>
+// Pegá acá los links CSV publicados de tu Google Sheet (hoja "Eventos" y hoja "Novedades"). Vacío = ejemplos.
+const EVENTOS_URL="",NOVEDADES_URL="";
+
+// Redes: reemplazá cada link por el de tu cuenta.
+const REDES=[
+['Instagram','https://www.instagram.com/TU_USUARIO','<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>'],
+['TikTok','https://www.tiktok.com/@TU_USUARIO','<path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/>'],
+['X','https://x.com/TU_USUARIO','<path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/>'],
+['YouTube','https://www.youtube.com/@TU_USUARIO','<rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3-5.2 3z" fill="#0c0c0c"/>'],
+['Facebook','https://www.facebook.com/TU_USUARIO','<path fill="currentColor" d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-2.8 0-4 1.7-4 4v2H7.5v3.5H10V22h4V11.5h2.8L17.5 8z"/>']];
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MF=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const D=['dom','lun','mar','mié','jue','vie','sáb'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https?:\/\//i.test(u||'')?u.trim():'';
+const key=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
+const T=new Date(),today=new Date(T.getFullYear(),T.getMonth(),T.getDate());
+const yes=s=>/^(si|sí|x|1|true)$/i.test((s||'').trim());
+let EV=[],NW=[],mu='',cur=new Date(today.getFullYear(),today.getMonth(),1),sel=null,showAll=false;
+
+function csv(t){const r=[];let w=[],c='',q=0;for(let i=0;i<t.length;i++){const h=t[i];
+ if(q){if(h=='"'){if(t[i+1]=='"'){c+='"';i++}else q=0}else c+=h}
+ else if(h=='"')q=1;else if(h==','){w.push(c);c=''}
+ else if(h=='\n'||h=='\r'){if(h=='\r'&&t[i+1]=='\n')i++;w.push(c);r.push(w);w=[];c=''}else c+=h}
+ if(c||w.length){w.push(c);r.push(w)}return r}
+function pd(s){s=(s||'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return new Date(+m[1],m[2]-1,+m[3]);
+ m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);return m?new Date(m[3].length==2?2000+ +m[3]:+m[3],m[2]-1,+m[1]):null}
+function objs(t){const r=csv(t),h=r[0].map(x=>x.trim().toLowerCase());return r.slice(1).map(a=>{const o={};h.forEach((k,i)=>o[k]=(a[i]||'').trim());return o})}
+const bEv=t=>objs(t).map(o=>{const d=pd(o.fecha);if(!d||!o.nombre)return null;const m=(o.hora||'').match(/(\d{1,2}):(\d{2})/);
+ return{n:o.nombre,d,h:m?m[1].padStart(2,'0')+':'+m[2]:'',l:o.lugar,mu:o.municipio,f:yes(o.destacado),
+ map:safe(o.link_maps)||(o.lugar?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.lugar+' '+o.municipio):''),t:safe(o.link_entradas),img:safe(o.imagen)}}).filter(Boolean);
+const bNw=t=>objs(t).map(o=>o.titulo?{n:o.titulo,img:safe(o.imagen),hi:safe(o.imagen_destacada),u:safe(o.link),d:pd(o.fecha),f:yes(o.destacada)}:null).filter(Boolean);
+
+const dd=n=>new Date(today.getFullYear(),today.getMonth(),today.getDate()+n);
+const demoEv=()=>[[0,'Banda de ejemplo','21:00','Teatro Independencia','Capital',1],[1,'Noche de rock','21:30','Club Central','Godoy Cruz',1],[1,'Festival acústico','18:00','Parque Cívico','Las Heras',0],[2,'DJ set','23:30','Terraza Sur','Guaymallén',0],[4,'Cumbia en vivo','22:00','Salón Cuyano','Maipú',1],[9,'Jazz session','20:30','Bar Vía','Capital',0],[9,'Folklore de verano','21:00','Anfiteatro','Luján de Cuyo',0],[15,'Gran recital','21:00','Arena Mendoza','Capital',1]].map(([n,x,h,l,m,f])=>({n:x,d:dd(n),h,l,mu:m,f:!!f,map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l),t:'#',img:''}));
+const demoNw=()=>Array.from({length:12},(_,i)=>({n:'Novedad de ejemplo '+(i+1),img:'',u:'#',f:i<4}));
+
+const bg=e=>e.img?`style="background-image:url('${esc(e.img)}')"`:'';
+const badge=(d,c)=>`<div class="${c}"><small>${M[d.getMonth()]}</small><b>${d.getDate()}</b></div>`;
+const row=e=>`<button class="row" data-i="${e.id}">${badge(e.d,'dt')}<div><strong>${esc(e.n)}</strong><span>${D[e.d.getDay()]}${e.h?', '+e.h:''} • ${esc(e.l)}</span></div></button>`;
+const card=e=>`<button class="cd" data-i="${e.id}"><div class="im" ${bg(e)}>${badge(e.d,'bd')}${e.mu?`<div class="mc">${esc(e.mu)}</div>`:''}</div><strong>${esc(e.n)}</strong><span>${esc(e.l)}</span></button>`;
+const nw=n=>`<a class="nw" href="${esc(n.u||'#')}" target="_blank" rel="noopener"><div class="im" ${bg(n)}></div><strong>${esc(n.n)}</strong></a>`;
+
+function render(){
+ const up=EV.filter(e=>e.d>=today),L=up.filter(e=>!mu||e.mu==mu),ms=[...new Set(up.map(e=>e.mu).filter(Boolean))].sort();
+ $('#chips').innerHTML=['',...ms].map(m=>`<button class="chip${m==mu?' on':''}" data-m="${esc(m)}">${m?esc(m):'Todo Mendoza'}</button>`).join('');
+ // destacados (carrusel) o esta semana (lista)
+ const end=dd(7);
+ if(!mu){$('#t1').textContent='Destacados';const f=L.filter(e=>e.f);$('#wk').innerHTML=f.length?`<div class="rail">${f.map(card).join('')}</div>`:'<p class="emp">Pronto vas a ver acá los eventos destacados.</p>'}
+ else{$('#t1').textContent='Esta semana';const w=L.filter(e=>e.d<end);$('#wk').innerHTML=w.length?w.map(row).join(''):'<p class="emp">No hay eventos esta semana.</p>'}
+ // calendario (inicio y agenda)
+ const cnt={};L.forEach(e=>cnt[key(e.d)]=(cnt[key(e.d)]||0)+1);
+ let h=`<div class="ch"><button data-p="-1" aria-label="Mes anterior">‹</button><span>${MF[cur.getMonth()]} ${cur.getFullYear()}</span><button data-p="1" aria-label="Mes siguiente">›</button></div><div class="g7">`+['lun','mar','mié','jue','vie','sáb','dom'].map(x=>`<div class="wd">${x}</div>`).join('');
+ for(let i=0;i<(cur.getDay()+6)%7;i++)h+='<div></div>';
+ for(let d=1,n=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();d<=n;d++){const dt=new Date(cur.getFullYear(),cur.getMonth(),d),k=key(dt),c=cnt[k]||0;
+  h+=`<button class="dy${c?' has':''}${k==key(today)?' td':''}${sel&&k==key(sel)?' sel':''}" ${c?`data-d="${k}"`:'disabled'}>${d}${c?`<i>${c}<span> evento${c>1?'s':''}</span></i>`:''}</button>`}
+ $$('.calbox').forEach(x=>x.innerHTML=h+'</div>');
+ const ds=sel?L.filter(e=>key(e.d)==key(sel)):[];
+ $$('.dl').forEach(x=>x.innerHTML=ds.length?`<strong>${D[sel.getDay()]}, ${sel.getDate()} de ${MF[sel.getMonth()].toLowerCase()}</strong>`+ds.map(row).join(''):'');
+ const s=showAll?L:L.slice(0,8);$('#all').innerHTML=s.length?s.map(card).join(''):'<p class="emp">No hay eventos próximos.</p>';
+ $('#mr').textContent=L.length>8?(showAll?'Mostrar menos':'Mostrar todo'):'';
+ // noticias
+ const hs=(NW.filter(n=>n.f).length?NW.filter(n=>n.f):NW).slice(0,5);
+ $('#hero').innerHTML=hs.map(n=>`<a class="sl" href="${esc(n.u||'#')}" target="_blank" rel="noopener" style="--b:url('${esc(n.hi||n.img)}')">${n.hi||n.img?`<img class="${n.hi?'':'fb'}" src="${esc(n.hi||n.img)}" alt="">`:''}<div><small>Destacado</small><h2>${esc(n.n)}</h2></div></a>`).join('');
+ $('#dots').innerHTML=hs.map((_,i)=>`<b data-s="${i}"></b>`).join('');dots();
+ $('#nh').innerHTML=NW.slice(0,12).map(nw).join('');$('#na').innerHTML=NW.map(nw).join('');
+}
+function dots(){const t=$('#hero'),i=Math.round(t.scrollLeft/(t.clientWidth||1));$$('#dots b').forEach((b,j)=>b.classList.toggle('on',i==j))}
+function open(e){$('#sh').innerHTML=`<div class="hr" ${bg(e)}><button class="x" aria-label="Cerrar">×</button>${badge(e.d,'bd')}</div><div class="inf"><h3>${esc(e.n)}</h3>${e.mu?`<span class="tag">${esc(e.mu)}</span>`:''}
+ <p class="meta">${e.d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${e.h?', '+e.h+' h':''}</p>
+ <p class="meta"><b style="color:var(--cr)">${esc(e.l)}</b>${e.map?`<br><a href="${esc(e.map)}" target="_blank" rel="noopener">Ver en Google Maps ↗</a>`:''}</p>
+ ${e.t?`<div class="buy"><strong>Entradas</strong><a class="btn" href="${esc(e.t)}" target="_blank" rel="noopener">Buscar entradas ↗</a></div>`:''}</div>`;
+ $('#md').classList.add('on');document.body.style.overflow='hidden'}
+function close(){$('#md').classList.remove('on');document.body.style.overflow=''}
+function route(){const v=(location.hash||'#inicio').slice(1);$$('.v').forEach(s=>s.classList.toggle('on',s.id=='v-'+(['agenda','novedades','contacto'].includes(v)?v:'inicio')));$('#nv').classList.remove('on');scrollTo(0,0)}
+
+document.addEventListener('click',ev=>{const t=ev.target;let b;
+ if(t.id=='md'||t.closest('.x'))return close();
+ if(t.closest('#mb'))return $('#nv').classList.add('on');
+ if(t.closest('#nc')||t.closest('nav a'))return $('#nv').classList.remove('on');
+ if(b=t.closest('[data-i]'))return open(EV[+b.dataset.i]);
+ if(b=t.closest('[data-m]')){mu=b.dataset.m;sel=null;return render()}
+ if(b=t.closest('[data-d]')){const[y,m,d]=b.dataset.d.split('-').map(Number);sel=new Date(y,m,d);return render()}
+ if(b=t.closest('[data-p]')){cur=new Date(cur.getFullYear(),cur.getMonth()+ +b.dataset.p,1);return render()}
+ if(b=t.closest('[data-s]'))return $('#hero').scrollTo({left:b.dataset.s*$('#hero').clientWidth,behavior:'smooth'});
+ if(t.closest('#mr')){showAll=!showAll;render()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){close();$('#nv').classList.remove('on')}});
+addEventListener('hashchange',route);$('#hero').addEventListener('scroll',dots);
+setInterval(()=>{const t=$('#hero');if(!t.children.length||!$('#v-inicio').classList.contains('on'))return;t.scrollTo({left:(Math.round(t.scrollLeft/t.clientWidth)+1)%t.children.length*t.clientWidth,behavior:'smooth'})},6000);
+
+$('#rs').innerHTML=REDES.map(([n,u,p])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}"><svg viewBox="0 0 24 24">${p}</svg></a>`).join('');
+const get=u=>fetch(u).then(r=>r.text());
+Promise.all([EVENTOS_URL?get(EVENTOS_URL).then(bEv):demoEv(),NOVEDADES_URL?get(NOVEDADES_URL).then(bNw):demoNw()]).then(([e,n])=>{
+ EV=e.sort((a,b)=>a.d-b.d||a.h.localeCompare(b.h));EV.forEach((x,i)=>x.id=i);NW=n.sort((a,b)=>(b.d||0)-(a.d||0));render();route()})
+ .catch(()=>{route();$('#wk').innerHTML='<p class="emp">No se pudo cargar. Revisá que las hojas estén publicadas en la web.</p>'});
+route();
+</script></body></html>
