@@ -15,7 +15,7 @@ h1{font-size:clamp(34px,8vw,56px)}h2{font-size:clamp(22px,5vw,30px)}
 .mas{color:var(--mo);font-weight:700;font-size:14px;text-decoration:none;background:none;border:0;cursor:pointer}
 header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(12,12,12,var(--ha,0))}
 .v:not(#v-inicio) .w{padding-top:96px}.sec{scroll-margin-top:72px}
-.nw .im img{width:100%;height:100%;object-fit:cover;display:block}.ctr{text-align:center;margin-top:24px}.ctr .btn{display:inline-block;padding:14px 34px}
+.nw .im img{width:100%;height:100%;object-fit:cover;display:block}.info{margin-top:18px;white-space:pre-line;line-height:1.55}.ctr{text-align:center;margin-top:24px}.ctr .btn{display:inline-block;padding:14px 34px}
 .lg{display:block;margin-left:-8px}.lg img{height:46px;width:auto;display:block}
 .bg{background:none;border:0;font-size:28px;cursor:pointer;padding:4px 8px}
 nav{position:fixed;inset:0;background:var(--bo);z-index:8;display:none;flex-direction:column;justify-content:center;padding:32px;gap:18px}
@@ -118,18 +118,17 @@ footer{max-width:1040px;margin:0 auto;padding:8px 16px 40px;color:var(--mu);font
 
 <script>
 // Pegá acá los links CSV publicados de tu Google Sheet (hoja "Eventos" y hoja "Novedades"). Vacío = ejemplos.
-const EVENTOS_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRy0l7zkmCw04qUM1GMhOG0sPW_wQlSBG0k-R7Y7zRxWhh_MVzBhC-KsCFIU09uKqMXlNyr0ovVijTw/pub?gid=0&single=true&output=csv",NOVEDADES_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRy0l7zkmCw04qUM1GMhOG0sPW_wQlSBG0k-R7Y7zRxWhh_MVzBhC-KsCFIU09uKqMXlNyr0ovVijTw/pub?gid=693642827&single=true&output=csv",COBERTURAS_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRy0l7zkmCw04qUM1GMhOG0sPW_wQlSBG0k-R7Y7zRxWhh_MVzBhC-KsCFIU09uKqMXlNyr0ovVijTw/pub?gid=1194089970&single=true&output=csv",AFUERA_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRy0l7zkmCw04qUM1GMhOG0sPW_wQlSBG0k-R7Y7zRxWhh_MVzBhC-KsCFIU09uKqMXlNyr0ovVijTw/pub?gid=1410248841&single=true&output=csv";
+const EVENTOS_URL="",NOVEDADES_URL="",COBERTURAS_URL="",AFUERA_URL="";
 // Carrusel de portada (3 slides fijos). img = escritorio 1920x1080, mov = celular 1080x1440. t = texto sobre la imagen (vacío = sin texto).
-const HERO=[{t:"Agenda de eventos",to:"#inicio-calendario",img:"https://res.cloudinary.com/nfc1wsje/image/upload/f_auto/q_auto/176.png",mov:"https://res.cloudinary.com/nfc1wsje/image/upload/f_auto/q_auto/177.png"},{t:"Novedades",to:"#inicio-novedades",img:"https://res.cloudinary.com/nfc1wsje/image/upload/f_auto,q_auto/174.png",mov:"https://res.cloudinary.com/nfc1wsje/image/upload/f_auto/q_auto/175.png"},{t:"Coberturas",to:"#inicio-coberturas",img:"https://res.cloudinary.com/nfc1wsje/image/upload/f_auto/q_auto/178.png",mov:"https://res.cloudinary.com/nfc1wsje/image/upload/f_auto/q_auto/179.png"}];
+const HERO=[{t:"Agenda de eventos",to:"#inicio-calendario",img:"",mov:""},{t:"Novedades",to:"#inicio-novedades",img:"",mov:""},{t:"Coberturas",to:"#inicio-coberturas",img:"",mov:""}];
 
 // Redes: reemplazá cada link por el de tu cuenta.
 const REDES=[
-['Email', 'mailto:mansa.musica@gmail.com', '<rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 6l-10 7L2 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
-['Instagram','https://www.instagram.com/mansa.musica/','<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>'],
-['TikTok','https://www.tiktok.com/@mansa.musica','<path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/>'],
-['X','https://x.com/mansamusica','<path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/>'],
-['YouTube','https://www.youtube.com/@mansa.musica','<rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3-5.2 3z" fill="#0c0c0c"/>'],
-['Facebook','https://www.facebook.com/mansa.musica/','<path fill="currentColor" d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-2.8 0-4 1.7-4 4v2H7.5v3.5H10V22h4V11.5h2.8L17.5 8z"/>']];
+['Instagram','https://www.instagram.com/TU_USUARIO','<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>'],
+['TikTok','https://www.tiktok.com/@TU_USUARIO','<path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/>'],
+['X','https://x.com/TU_USUARIO','<path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/>'],
+['YouTube','https://www.youtube.com/@TU_USUARIO','<rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3-5.2 3z" fill="#0c0c0c"/>'],
+['Facebook','https://www.facebook.com/TU_USUARIO','<path fill="currentColor" d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-2.8 0-4 1.7-4 4v2H7.5v3.5H10V22h4V11.5h2.8L17.5 8z"/>']];
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const MF=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -150,7 +149,7 @@ function pd(s){s=(s||'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if
  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);return m?new Date(m[3].length==2?2000+ +m[3]:+m[3],m[2]-1,+m[1]):null}
 function objs(t){const r=csv(t),h=r[0].map(x=>x.trim().toLowerCase());return r.slice(1).map(a=>{const o={};h.forEach((k,i)=>o[k]=(a[i]||'').trim());return o})}
 const bEv=t=>objs(t).map(o=>{const d=pd(o.fecha);if(!d||!o.nombre)return null;const m=(o.hora||'').match(/(\d{1,2}):(\d{2})/);
- return{n:o.nombre,d,h:m?m[1].padStart(2,'0')+':'+m[2]:'',l:o.lugar,mu:o.municipio,f:yes(o.destacado),g:yes(o.gratis),hi:safe(o.imagen_destacada),
+ return{n:o.nombre,d,h:m?m[1].padStart(2,'0')+':'+m[2]:'',l:o.lugar,mu:o.municipio,f:yes(o.destacado),g:yes(o.gratis),hi:safe(o.imagen_destacada),i:o.info,
  map:safe(o.link_maps)||(o.lugar?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.lugar+' '+o.municipio):''),t:safe(o.link_entradas),img:safe(o.imagen)}}).filter(Boolean);
 const bNw=t=>objs(t).map(o=>o.titulo?{n:o.titulo,img:safe(o.imagen),hi:safe(o.imagen_destacada),u:safe(o.link),d:pd(o.fecha),g:o.grupo,p:yes(o.portada),f:yes(o.destacada)}:null).filter(Boolean);
 
@@ -202,6 +201,7 @@ function dots(){const t=$('#hero'),i=Math.round(t.scrollLeft/(t.clientWidth||1))
 function open(e){$('#sh').innerHTML=`<div class="hr">${e.img?`<img src="${esc(e.img)}" alt="${esc(e.n)}">`:'<div class="ph"></div>'}<button class="x" aria-label="Cerrar">×</button>${badge(e.d,'bd')}</div><div class="inf"><h3>${esc(e.n)}</h3>${e.mu?`<span class="tag">${esc(e.mu)}</span>`:''}
  <p class="meta">${e.d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${e.h?', '+e.h+' h':''}</p>
  <p class="meta"><b style="color:var(--cr)">${esc(e.l)}</b>${e.map?`<br><a href="${esc(e.map)}" target="_blank" rel="noopener">Ver en Google Maps ↗</a>`:''}</p>
+ ${e.i?`<p class="info">${esc(e.i)}</p>`:''}
  ${e.g||e.t?`<div class="ctr">${e.t?`<a class="btn" href="${esc(e.t)}" target="_blank" rel="noopener">${e.g?'Entrada gratuita':'Comprar entradas'}</a>`:'<span class="btn">Entrada gratuita</span>'}</div>`:''}</div>`;
  $('#md').classList.add('on');document.body.style.overflow='hidden'}
 function openG(G){$('#sh').innerHTML=`<button class="x" aria-label="Cerrar">×</button><div class="gg">${G.items.map(nw).join('')}</div>`;$('#md').classList.add('on');document.body.style.overflow='hidden'}
