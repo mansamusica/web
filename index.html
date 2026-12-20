@@ -25,13 +25,13 @@ nav a:hover{color:var(--mo)}nav button{position:absolute;right:20px;top:16px;fon
 .hero{position:relative;height:clamp(440px,80vh,700px);overflow:hidden;background:var(--bg)}
 .hero:before,.hero:after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
 .hero:before{top:0;height:130px;background:linear-gradient(rgba(12,12,12,.6),transparent)}
-.hero:after{bottom:0;height:140px;background:linear-gradient(transparent,var(--bg))}
+.sl:after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,var(--bg))}
 .tr{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.tr::-webkit-scrollbar{display:none}
 .sl{flex:none;width:100%;position:relative;scroll-snap-align:start;display:block;overflow:hidden}
 .sl:before{content:"";position:absolute;inset:-30px;background:var(--b) center/cover;filter:blur(28px) brightness(.45)}
 .sl img{position:relative;width:100%;height:100%;object-fit:cover}.sl picture{display:block;height:100%}
-.sl div{position:absolute;left:0;right:0;bottom:0;padding:80px 20px 80px;background:linear-gradient(transparent,rgba(12,12,12,.55))}
-.sl small{color:var(--mo);font-weight:700}.sl h2{margin-top:6px;max-width:640px}
+.sl div{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:80px 20px 54px}
+.sl small{color:var(--mo);font-weight:700}.sl h2{margin-top:6px;max-width:640px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .dots{position:absolute;z-index:3;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:8px}
 .dots b{width:8px;height:8px;border-radius:50%;background:#fff5;cursor:pointer}.dots b.on{background:var(--mo)}
 .chips{display:flex;gap:8px;overflow-x:auto;margin-top:18px;scrollbar-width:none}
@@ -52,7 +52,11 @@ nav a:hover{color:var(--mo)}nav button{position:absolute;right:20px;top:16px;fon
 .dt{width:56px;height:56px;border-radius:6px;background:var(--bo);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;flex:none}
 .dt small,.bd small{font-size:12px;color:var(--mo)}.dt b,.bd b{font-size:22px}
 .row strong{display:block}.row span,.cd span,.emp{color:var(--mu);font-size:14px}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}.rail .cd{flex:none;width:200px;scroll-snap-align:start}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}.rail .cd{flex:none;width:200px;scroll-snap-align:start}.rail .cd.ch{width:min(80vw,380px)}.im.h{aspect-ratio:16/9}
+.grid .im{aspect-ratio:4/5}.grid .im:before{content:"";position:absolute;inset:-20px;background:var(--b) center/cover;filter:blur(18px) brightness(.55)}
+.grid .im img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+button.nw{background:none;border:0;padding:0;width:100%;cursor:pointer;color:inherit}.cnt{position:absolute;right:8px;top:8px;background:var(--mo);color:#000;font-weight:800;font-size:12px;border-radius:99px;padding:2px 9px}
+.gg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:70px 14px 24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px 14px}
 .cd{background:none;border:0;text-align:left;cursor:pointer;color:inherit}
 .im{position:relative;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(160deg,var(--bo),#1a0309) center/cover;overflow:hidden}
@@ -64,10 +68,10 @@ nav a:hover{color:var(--mo)}nav button{position:absolute;right:20px;top:16px;fon
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:760px){.g4{grid-template-columns:repeat(2,1fr)}}
 .md{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:9}.md.on{display:flex}
-.sh{background:#121212;width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:16px 16px 0 0}
+.sh{background:#121212;width:100%;max-width:560px;max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0}
 @media(min-width:600px){.md{align-items:center}.sh{border-radius:16px}}
 .hr{position:relative;background:linear-gradient(160deg,var(--bo),#1a0309)}.hr img{display:block;width:100%;height:auto}.hr .ph{aspect-ratio:4/5}
-.x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;cursor:pointer}
+.x{position:fixed;right:14px;top:max(14px,env(safe-area-inset-top));z-index:12;width:44px;height:44px;border-radius:50%;border:0;background:#000c;color:#fff;font-size:26px;cursor:pointer}
 .inf{padding:20px 20px 28px}.inf h3{font-size:clamp(28px,8vw,38px)}
 .tag{display:inline-block;background:var(--mo);color:#000;font-weight:800;padding:3px 12px;margin-top:14px;font-size:14px}
 .meta{color:var(--mu);margin-top:14px}.meta a{color:var(--cr);font-weight:600}
@@ -114,18 +118,17 @@ footer{max-width:1040px;margin:0 auto;padding:8px 16px 40px;color:var(--mu);font
 
 <script>
 // Pegá acá los links CSV publicados de tu Google Sheet (hoja "Eventos" y hoja "Novedades"). Vacío = ejemplos.
-const EVENTOS_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRy0l7zkmCw04qUM1GMhOG0sPW_wQlSBG0k-R7Y7zRxWhh_MVzBhC-KsCFIU09uKqMXlNyr0ovVijTw/pub?gid=0&single=true&output=csv",NOVEDADES_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRy0l7zkmCw04qUM1GMhOG0sPW_wQlSBG0k-R7Y7zRxWhh_MVzBhC-KsCFIU09uKqMXlNyr0ovVijTw/pub?gid=693642827&single=true&output=csv",COBERTURAS_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRy0l7zkmCw04qUM1GMhOG0sPW_wQlSBG0k-R7Y7zRxWhh_MVzBhC-KsCFIU09uKqMXlNyr0ovVijTw/pub?gid=1194089970&single=true&output=csv",AFUERA_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRy0l7zkmCw04qUM1GMhOG0sPW_wQlSBG0k-R7Y7zRxWhh_MVzBhC-KsCFIU09uKqMXlNyr0ovVijTw/pub?gid=1410248841&single=true&output=csv";
+const EVENTOS_URL="",NOVEDADES_URL="",COBERTURAS_URL="",AFUERA_URL="";
 // Carrusel de portada (3 slides fijos). img = escritorio 1920x1080, mov = celular 1080x1440. t = texto sobre la imagen (vacío = sin texto).
-const HERO=[{t:"Agenda de eventos",to:"#inicio-calendario",img:"https://res.cloudinary.com/nfc1wsje/image/upload/f_auto/q_auto/176.png",mov:"https://res.cloudinary.com/nfc1wsje/image/upload/f_auto/q_auto/177.png"},{t:"Novedades",to:"#inicio-novedades",img:"https://res.cloudinary.com/nfc1wsje/image/upload/f_auto,q_auto/174",mov:"https://res.cloudinary.com/nfc1wsje/image/upload/f_auto/q_auto/175.png"},{t:"Coberturas",to:"#inicio-coberturas",img:"https://res.cloudinary.com/nfc1wsje/image/upload/f_auto/q_auto/178.png",mov:"https://res.cloudinary.com/nfc1wsje/image/upload/f_auto/q_auto/179.png"}];
+const HERO=[{t:"Agenda de eventos",to:"#inicio-calendario",img:"",mov:""},{t:"Novedades",to:"#inicio-novedades",img:"",mov:""},{t:"Coberturas",to:"#inicio-coberturas",img:"",mov:""}];
 
 // Redes: reemplazá cada link por el de tu cuenta.
 const REDES=[
-['Email', 'mailto:mansa.musica@gmail.com', '<rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 6l-10 7L2 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
-['Instagram','https://www.instagram.com/mansa.musica/','<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>'],
-['TikTok','https://www.tiktok.com/@mansa.musica','<path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/>'],
-['X','https://x.com/mansamusica','<path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/>'],
-['YouTube','https://www.youtube.com/@mansa.musica','<rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3-5.2 3z" fill="#0c0c0c"/>'],
-['Facebook','https://www.facebook.com/mansa.musica/','<path fill="currentColor" d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-2.8 0-4 1.7-4 4v2H7.5v3.5H10V22h4V11.5h2.8L17.5 8z"/>']];
+['Instagram','https://www.instagram.com/TU_USUARIO','<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>'],
+['TikTok','https://www.tiktok.com/@TU_USUARIO','<path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/>'],
+['X','https://x.com/TU_USUARIO','<path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/>'],
+['YouTube','https://www.youtube.com/@TU_USUARIO','<rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3-5.2 3z" fill="#0c0c0c"/>'],
+['Facebook','https://www.facebook.com/TU_USUARIO','<path fill="currentColor" d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-2.8 0-4 1.7-4 4v2H7.5v3.5H10V22h4V11.5h2.8L17.5 8z"/>']];
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const MF=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -135,7 +138,7 @@ const safe=u=>/^https?:\/\//i.test(u||'')?u.trim():'';
 const key=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
 const T=new Date(),today=new Date(T.getFullYear(),T.getMonth(),T.getDate());
 const yes=s=>/^(si|sí|x|1|true)$/i.test((s||'').trim());
-let EV=[],NW=[],CB=[],AF=[],ALLE=[],mu='',cur=new Date(today.getFullYear(),today.getMonth(),1),sel=null,showAll=false;
+let EV=[],NW=[],CB=[],CBG=[],AF=[],ALLE=[],mu='',cur=new Date(today.getFullYear(),today.getMonth(),1),sel=null,showAll=false;
 
 function csv(t){const r=[];let w=[],c='',q=0;for(let i=0;i<t.length;i++){const h=t[i];
  if(q){if(h=='"'){if(t[i+1]=='"'){c+='"';i++}else q=0}else c+=h}
@@ -146,27 +149,35 @@ function pd(s){s=(s||'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if
  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);return m?new Date(m[3].length==2?2000+ +m[3]:+m[3],m[2]-1,+m[1]):null}
 function objs(t){const r=csv(t),h=r[0].map(x=>x.trim().toLowerCase());return r.slice(1).map(a=>{const o={};h.forEach((k,i)=>o[k]=(a[i]||'').trim());return o})}
 const bEv=t=>objs(t).map(o=>{const d=pd(o.fecha);if(!d||!o.nombre)return null;const m=(o.hora||'').match(/(\d{1,2}):(\d{2})/);
- return{n:o.nombre,d,h:m?m[1].padStart(2,'0')+':'+m[2]:'',l:o.lugar,mu:o.municipio,f:yes(o.destacado),g:yes(o.gratis),
+ return{n:o.nombre,d,h:m?m[1].padStart(2,'0')+':'+m[2]:'',l:o.lugar,mu:o.municipio,f:yes(o.destacado),g:yes(o.gratis),hi:safe(o.imagen_destacada),
  map:safe(o.link_maps)||(o.lugar?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.lugar+' '+o.municipio):''),t:safe(o.link_entradas),img:safe(o.imagen)}}).filter(Boolean);
-const bNw=t=>objs(t).map(o=>o.titulo?{n:o.titulo,img:safe(o.imagen),hi:safe(o.imagen_destacada),u:safe(o.link),d:pd(o.fecha),f:yes(o.destacada)}:null).filter(Boolean);
+const bNw=t=>objs(t).map(o=>o.titulo?{n:o.titulo,img:safe(o.imagen),hi:safe(o.imagen_destacada),u:safe(o.link),d:pd(o.fecha),g:o.grupo,p:yes(o.portada),f:yes(o.destacada)}:null).filter(Boolean);
 
 const dd=n=>new Date(today.getFullYear(),today.getMonth(),today.getDate()+n);
 const demoEv=()=>[[0,'Banda de ejemplo','21:00','Teatro Independencia','Capital',1],[1,'Noche de rock','21:30','Club Central','Godoy Cruz',1],[1,'Festival acústico','18:00','Parque Cívico','Las Heras',0],[2,'DJ set','23:30','Terraza Sur','Guaymallén',0],[4,'Cumbia en vivo','22:00','Salón Cuyano','Maipú',1],[9,'Jazz session','20:30','Bar Vía','Capital',0],[9,'Folklore de verano','21:00','Anfiteatro','Luján de Cuyo',0],[15,'Gran recital','21:00','Arena Mendoza','Capital',1]].map(([n,x,h,l,m,f])=>({n:x,d:dd(n),h,l,mu:m,f:!!f,map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l),t:'#',img:''}));
 const demoNw=()=>Array.from({length:12},(_,i)=>({n:'Novedad de ejemplo '+(i+1),img:'',u:'#',f:i<4,d:dd(-i*45)}));
 const demoAf=()=>[[5,'Recital en Buenos Aires','21:00','Luna Park','Buenos Aires'],[12,'Show en Córdoba','22:00','Quality Arena','Córdoba']].map(([n,x,h,l,m])=>({n:x,d:dd(n),h,l,mu:m,f:false,g:false,map:'',t:'',img:''}));
 
+const demoCb=()=>demoNw().map((n,i)=>i<3?{...n,g:'Evento demo',p:i==1}:n);
+function grp(list){CBG=[];const m={},out=[];list.forEach(n=>{if(!n.g){out.push(n);return}let G=m[n.g];if(!G){G=m[n.g]={n:n.g,items:[],d:n.d};out.push(G)}G.items.push(n);if(n.d&&(!G.d||n.d>G.d))G.d=n.d});
+ return out.map(o=>{if(!o.items)return o;if(o.items.length==1)return o.items[0];const c=o.items.find(i=>i.p)||o.items[0];o.img=c.img;o.gid=CBG.length;CBG.push(o);return o})}
+const RND={};function pick(L){const k=cur.getFullYear()+'-'+cur.getMonth(),o=RND[k]=RND[k]||{};
+ const m=L.filter(e=>e.d.getFullYear()==cur.getFullYear()&&e.d.getMonth()==cur.getMonth());m.forEach(e=>{if(o[e.id]==null)o[e.id]=Math.random()});return m.sort((a,b)=>o[a.id]-o[b.id]).slice(0,3)}
+const bgh=e=>{const u=e.hi||e.img;return u?`style="background-image:url('${esc(u)}')"`:''};
 const bg=e=>e.img?`style="background-image:url('${esc(e.img)}')"`:'';
 const badge=(d,c)=>`<div class="${c}"><small>${M[d.getMonth()]}</small><b>${d.getDate()}</b></div>`;
 const row=e=>`<button class="row" data-i="${e.id}">${badge(e.d,'dt')}<div><strong>${esc(e.n)}</strong><span>${D[e.d.getDay()]}${e.h?', '+e.h:''} • ${esc(e.l)}${e.mu?', '+esc(e.mu):''}</span></div></button>`;
-const card=e=>`<button class="cd" data-i="${e.id}"><div class="im" ${bg(e)}>${badge(e.d,'bd')}${e.mu?`<div class="mc">${esc(e.mu)}</div>`:''}</div><strong>${esc(e.n)}</strong><span>${esc(e.l)}</span></button>`;
-const nw=n=>`<a class="nw" href="${esc(n.u||'#')}" target="_blank" rel="noopener" aria-label="${esc(n.n)}"><div class="im">${n.img?`<img src="${esc(n.img)}" alt="${esc(n.n)}" loading="lazy">`:''}</div></a>`;
+const card=e=>`<button class="cd" data-i="${e.id}"><div class="im" style="--b:url('${esc(e.img)}')">${e.img?`<img src="${esc(e.img)}" alt="${esc(e.n)}" loading="lazy">`:''}${badge(e.d,'bd')}${e.mu?`<div class="mc">${esc(e.mu)}</div>`:''}</div><strong>${esc(e.n)}</strong><span>${esc(e.l)}</span></button>`;
+const cardH=e=>`<button class="cd ch" data-i="${e.id}"><div class="im h" ${bgh(e)}>${badge(e.d,'bd')}${e.mu?`<div class="mc">${esc(e.mu)}</div>`:''}</div><strong>${esc(e.n)}</strong><span>${esc(e.l)}</span></button>`;
+const nw=n=>{const im=`<div class="im">${n.img?`<img src="${esc(n.img)}" alt="${esc(n.n)}" loading="lazy">`:''}${n.items?`<span class="cnt">${n.items.length} posts</span>`:''}</div>`;
+ return n.items?`<button class="nw" data-g="${n.gid}" aria-label="${esc(n.n)}">${im}</button>`:`<a class="nw" href="${esc(n.u||'#')}" target="_blank" rel="noopener" aria-label="${esc(n.n)}">${im}</a>`};
 
 function render(){
  const up=EV.filter(e=>e.d>=today),L=up.filter(e=>!mu||e.mu==mu),ms=[...new Set(up.map(e=>e.mu).filter(Boolean))].sort();
  $('#chips').innerHTML=['',...ms].map(m=>`<button class="chip${m==mu?' on':''}" data-m="${esc(m)}">${m?esc(m):'Todo Mendoza'}</button>`).join('');
  // destacados (carrusel) o esta semana (lista)
  const end=dd(7);
- if(!mu){$('#t1').textContent='Destacados';const f=L.filter(e=>e.f);$('#wk').innerHTML=f.length?`<div class="rail">${f.map(card).join('')}</div>`:'<p class="emp">Pronto vas a ver acá los eventos destacados.</p>'}
+ if(!mu){$('#t1').textContent='Destacados';const f=L.filter(e=>e.f);$('#wk').innerHTML=f.length?`<div class="rail">${f.map(cardH).join('')}</div>`:'<p class="emp">Pronto vas a ver acá los eventos destacados.</p>'}
  else{$('#t1').textContent='Esta semana';const w=L.filter(e=>e.d<end);$('#wk').innerHTML=w.length?w.map(row).join(''):'<p class="emp">No hay eventos esta semana.</p>'}
  // calendario (inicio y agenda)
  const cnt={};L.forEach(e=>cnt[key(e.d)]=(cnt[key(e.d)]||0)+1);
@@ -175,8 +186,8 @@ function render(){
  for(let d=1,n=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();d<=n;d++){const dt=new Date(cur.getFullYear(),cur.getMonth(),d),k=key(dt),c=cnt[k]||0;
   h+=`<button class="dy${c?' has':''}${k==key(today)?' td':''}${sel&&k==key(sel)?' sel':''}" ${c?`data-d="${k}"`:'disabled'}>${d}${c?`<i>${c}<span> evento${c>1?'s':''}</span></i>`:''}</button>`}
  $$('.calbox').forEach(x=>x.innerHTML=h+'</div>');
- const ds=sel?L.filter(e=>key(e.d)==key(sel)):[];
- $$('.dl').forEach(x=>x.innerHTML=ds.length?`<strong>${D[sel.getDay()]}, ${sel.getDate()} de ${MF[sel.getMonth()].toLowerCase()}</strong>`+ds.map(row).join(''):'');
+ const ds=sel?L.filter(e=>key(e.d)==key(sel)):pick(L),tt=sel?`${D[sel.getDay()]}, ${sel.getDate()} de ${MF[sel.getMonth()].toLowerCase()}`:'Algunos eventos de '+MF[cur.getMonth()].toLowerCase();
+ $$('.dl').forEach(x=>x.innerHTML=ds.length?`<strong>${tt}</strong>`+ds.map(row).join(''):'<p class="emp" style="margin-top:6px">No hay eventos cargados este mes.</p>');
  const s=showAll?L:L.slice(0,8);$('#all').innerHTML=s.length?s.map(card).join(''):'<p class="emp">No hay eventos próximos.</p>';
  $('#mr').textContent=L.length>8?(showAll?'Mostrar menos':'Mostrar todo'):'';
  // coberturas (home y página por año) y eventos afuera
@@ -192,6 +203,7 @@ function open(e){$('#sh').innerHTML=`<div class="hr">${e.img?`<img src="${esc(e.
  <p class="meta"><b style="color:var(--cr)">${esc(e.l)}</b>${e.map?`<br><a href="${esc(e.map)}" target="_blank" rel="noopener">Ver en Google Maps ↗</a>`:''}</p>
  ${e.g||e.t?`<div class="ctr">${e.t?`<a class="btn" href="${esc(e.t)}" target="_blank" rel="noopener">${e.g?'Entrada gratuita':'Comprar entradas'}</a>`:'<span class="btn">Entrada gratuita</span>'}</div>`:''}</div>`;
  $('#md').classList.add('on');document.body.style.overflow='hidden'}
+function openG(G){$('#sh').innerHTML=`<button class="x" aria-label="Cerrar">×</button><div class="gg">${G.items.map(nw).join('')}</div>`;$('#md').classList.add('on');document.body.style.overflow='hidden'}
 function close(){$('#md').classList.remove('on');document.body.style.overflow=''}
 function hdr(){$('header').style.setProperty('--ha',Math.min(scrollY/220,1))}addEventListener('scroll',hdr,{passive:true});
 function route(){const[v,sec]=(location.hash||'#inicio').slice(1).split('-');$$('.v').forEach(s=>s.classList.toggle('on',s.id=='v-'+(['agenda','novedades','coberturas','contacto'].includes(v)?v:'inicio')));$('#nv').classList.remove('on');const el=sec&&$('#s-'+sec);el?el.scrollIntoView():scrollTo(0,0);hdr()}
@@ -200,10 +212,11 @@ document.addEventListener('click',ev=>{const t=ev.target;let b;
  if(t.id=='md'||t.closest('.x'))return close();
  if(t.closest('#mb'))return $('#nv').classList.add('on');
  if(t.closest('#nc')||t.closest('nav a'))return $('#nv').classList.remove('on');
+ if(b=t.closest('[data-g]'))return openG(CBG[+b.dataset.g]);
  if(b=t.closest('[data-i]'))return open(ALLE[+b.dataset.i]);
  if(b=t.closest('[data-m]')){mu=b.dataset.m;sel=null;return render()}
  if(b=t.closest('[data-d]')){const[y,m,d]=b.dataset.d.split('-').map(Number);sel=new Date(y,m,d);return render()}
- if(b=t.closest('[data-p]')){cur=new Date(cur.getFullYear(),cur.getMonth()+ +b.dataset.p,1);return render()}
+ if(b=t.closest('[data-p]')){cur=new Date(cur.getFullYear(),cur.getMonth()+ +b.dataset.p,1);sel=null;return render()}
  if(b=t.closest('[data-s]'))return $('#hero').scrollTo({left:b.dataset.s*$('#hero').clientWidth,behavior:'smooth'});
  if(t.closest('#mr')){showAll=!showAll;render()}
  if(b=t.closest('#afb')){const a=$('#af');a.hidden=!a.hidden;b.textContent=a.hidden?'Ver eventos afuera de Mendoza':'Ocultar eventos afuera de Mendoza'}});
@@ -216,8 +229,8 @@ $('#hero').innerHTML=HERO.map(h=>`<a class="sl" href="${esc(h.to)}" style="--b:u
 $('#dots').innerHTML=HERO.map((_,i)=>`<b data-s="${i}"></b>`).join('');dots();
 const get=u=>fetch(u).then(r=>r.text());
 const srt=a=>a.sort((x,y)=>x.d-y.d||x.h.localeCompare(y.h)),ld=(u,f,d)=>u?get(u).then(f):d,nd=l=>l.sort((x,y)=>(y.d||0)-(x.d||0));
-Promise.all([ld(EVENTOS_URL,bEv,demoEv()),ld(NOVEDADES_URL,bNw,demoNw()),ld(COBERTURAS_URL,bNw,demoNw()),ld(AFUERA_URL,bEv,demoAf())]).then(([e,n,c,a])=>{
- EV=srt(e);AF=srt(a.filter(x=>x.d>=today));ALLE=EV.concat(AF);ALLE.forEach((x,i)=>x.id=i);NW=nd(n);CB=nd(c);render();route()})
+Promise.all([ld(EVENTOS_URL,bEv,demoEv()),ld(NOVEDADES_URL,bNw,demoNw()),ld(COBERTURAS_URL,bNw,demoCb()),ld(AFUERA_URL,bEv,demoAf())]).then(([e,n,c,a])=>{
+ EV=srt(e);AF=srt(a.filter(x=>x.d>=today));ALLE=EV.concat(AF);ALLE.forEach((x,i)=>x.id=i);NW=nd(n);CB=nd(grp(c));render();route()})
  .catch(()=>{route();$('#wk').innerHTML='<p class="emp">No se pudo cargar. Revisá que las hojas estén publicadas en la web.</p>'});
 route();
 </script></body></html>
