@@ -13,21 +13,23 @@ h1,h2,h3,.lg{font-family:"Arial Black",Impact,sans-serif;font-weight:900;letter-
 h1{font-size:clamp(34px,8vw,56px)}h2{font-size:clamp(22px,5vw,30px)}
 .sec{margin-top:48px}.hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
 .mas{color:var(--mo);font-weight:700;font-size:14px;text-decoration:none;background:none;border:0;cursor:pointer}
-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(12,12,12,.92);backdrop-filter:blur(8px)}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(12,12,12,var(--ha,0))}
+.v:not(#v-inicio) .w{padding-top:96px}.sec{scroll-margin-top:72px}
+.nw .im img{width:100%;height:100%;object-fit:cover;display:block}.ctr{text-align:center;margin-top:24px}.ctr .btn{display:inline-block;padding:14px 34px}
 .lg{display:block;margin-left:-8px}.lg img{height:46px;width:auto;display:block}
 .bg{background:none;border:0;font-size:28px;cursor:pointer;padding:4px 8px}
 nav{position:fixed;inset:0;background:var(--bo);z-index:8;display:none;flex-direction:column;justify-content:center;padding:32px;gap:18px}
 nav.on{display:flex}nav a{font:900 clamp(36px,10vw,64px)/1 "Arial Black",Impact,sans-serif;letter-spacing:-.04em;text-decoration:none}
 nav a:hover{color:var(--mo)}nav button{position:absolute;right:20px;top:16px;font-size:34px;background:none;border:0;cursor:pointer}
 .v{display:none}.v.on{display:block}
-.hero{position:relative;height:min(72vh,560px);overflow:hidden;background:var(--bg);margin-top:-1px}
+.hero{position:relative;height:clamp(440px,80vh,700px);overflow:hidden;background:var(--bg)}
 .hero:before,.hero:after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
-.hero:before{top:0;height:70px;background:linear-gradient(var(--bg),transparent)}
+.hero:before{top:0;height:130px;background:linear-gradient(rgba(12,12,12,.6),transparent)}
 .hero:after{bottom:0;height:140px;background:linear-gradient(transparent,var(--bg))}
 .tr{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.tr::-webkit-scrollbar{display:none}
 .sl{flex:none;width:100%;position:relative;scroll-snap-align:start;display:block;overflow:hidden}
 .sl:before{content:"";position:absolute;inset:-30px;background:var(--b) center/cover;filter:blur(28px) brightness(.45)}
-.sl img{position:relative;width:100%;height:100%;object-fit:cover}.sl img.fb{object-fit:contain}
+.sl img{position:relative;width:100%;height:100%;object-fit:cover}.sl picture{display:block;height:100%}
 .sl div{position:absolute;left:0;right:0;bottom:0;padding:80px 20px 80px;background:linear-gradient(transparent,rgba(12,12,12,.55))}
 .sl small{color:var(--mo);font-weight:700}.sl h2{margin-top:6px;max-width:640px}
 .dots{position:absolute;z-index:3;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:8px}
@@ -64,7 +66,7 @@ nav a:hover{color:var(--mo)}nav button{position:absolute;right:20px;top:16px;fon
 .md{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:9}.md.on{display:flex}
 .sh{background:#121212;width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:16px 16px 0 0}
 @media(min-width:600px){.md{align-items:center}.sh{border-radius:16px}}
-.hr{aspect-ratio:4/3;position:relative;background:linear-gradient(160deg,var(--bo),#1a0309) center/cover}
+.hr{position:relative;background:linear-gradient(160deg,var(--bo),#1a0309)}.hr img{display:block;width:100%;height:auto}.hr .ph{aspect-ratio:4/5}
 .x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;cursor:pointer}
 .inf{padding:20px 20px 28px}.inf h3{font-size:clamp(28px,8vw,38px)}
 .tag{display:inline-block;background:var(--mo);color:#000;font-weight:800;padding:3px 12px;margin-top:14px;font-size:14px}
@@ -76,16 +78,17 @@ footer{max-width:1040px;margin:0 auto;padding:8px 16px 40px;color:var(--mu);font
 .ct{max-width:620px}.ct p{margin-top:18px;font-size:18px;line-height:1.55}
 </style></head><body>
 <header><a class="lg" href="#inicio" aria-label="Mansa Música"><img src="logo.svg" alt="Mansa Música"></a><button class="bg" id="mb" aria-label="Menú">☰</button></header>
-<nav id="nv"><button id="nc" aria-label="Cerrar">×</button><a href="#inicio">Inicio</a><a href="#agenda">Agenda</a><a href="#novedades">Novedades</a><a href="#contacto">Contacto</a></nav>
+<nav id="nv"><button id="nc" aria-label="Cerrar">×</button><a href="#inicio">Inicio</a><a href="#agenda">Agenda</a><a href="#novedades">Novedades</a><a href="#coberturas">Coberturas</a><a href="#contacto">Contacto</a></nav>
 
 <main>
 <section class="v" id="v-inicio">
  <div class="hero"><div class="tr" id="hero"></div><div class="dots" id="dots"></div></div>
  <div class="w">
-  <div class="sec" style="margin-top:8px"><div class="hd"><h2>Eventos en Mendoza</h2></div>
+  <div class="sec" id="s-calendario" style="margin-top:8px"><div class="hd"><h2>Eventos en Mendoza</h2></div>
    <div class="cal calbox"></div><div class="dl"></div>
    <p style="margin-top:14px"><a class="mas" href="#agenda">VER AGENDA COMPLETA ›</a></p></div>
-  <div class="sec"><div class="hd"><h2>Novedades</h2><a class="mas" href="#novedades">Ver más ›</a></div><div class="g4" id="nh"></div></div>
+  <div class="sec" id="s-novedades"><div class="hd"><h2>Novedades</h2><a class="mas" href="#novedades">Ver más ›</a></div><div class="g4" id="nh"></div></div>
+  <div class="sec" id="s-coberturas"><div class="hd"><h2>Coberturas</h2><a class="mas" href="#coberturas">Ver más ›</a></div><div class="g4" id="ch"></div></div>
  </div>
 </section>
 
@@ -94,9 +97,12 @@ footer{max-width:1040px;margin:0 auto;padding:8px 16px 40px;color:var(--mu);font
  <div class="sec" style="margin-top:32px"><div class="hd"><h2 id="t1">Destacados</h2></div><div id="wk"></div></div>
  <div class="sec"><div class="cal calbox"></div><div class="dl"></div></div>
  <div class="sec"><div class="hd"><h2>Todos los eventos</h2><button class="mas" id="mr"></button></div><div class="grid" id="all"></div></div>
+ <div class="sec"><button class="chip" id="afb">Ver eventos afuera de Mendoza</button><div id="af" hidden style="margin-top:14px"></div></div>
 </div></section>
 
 <section class="v" id="v-novedades"><div class="w"><h1>Novedades</h1><div class="g4" id="na" style="margin-top:28px"></div></div></section>
+
+<section class="v" id="v-coberturas"><div class="w"><h1>Coberturas</h1><div id="ca" style="margin-top:28px"></div></div></section>
 
 <section class="v" id="v-contacto"><div class="w ct"><h1>Contacto</h1>
  <p><b>Tu nombre</b></p>
@@ -108,7 +114,9 @@ footer{max-width:1040px;margin:0 auto;padding:8px 16px 40px;color:var(--mu);font
 
 <script>
 // Pegá acá los links CSV publicados de tu Google Sheet (hoja "Eventos" y hoja "Novedades"). Vacío = ejemplos.
-const EVENTOS_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRy0l7zkmCw04qUM1GMhOG0sPW_wQlSBG0k-R7Y7zRxWhh_MVzBhC-KsCFIU09uKqMXlNyr0ovVijTw/pub?gid=0&single=true&output=csv",NOVEDADES_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRy0l7zkmCw04qUM1GMhOG0sPW_wQlSBG0k-R7Y7zRxWhh_MVzBhC-KsCFIU09uKqMXlNyr0ovVijTw/pub?gid=693642827&single=true&output=csv";
+const EVENTOS_URL="",NOVEDADES_URL="",COBERTURAS_URL="",AFUERA_URL="";
+// Carrusel de portada (3 slides fijos). img = escritorio 1920x1080, mov = celular 1080x1440. t = texto sobre la imagen (vacío = sin texto).
+const HERO=[{t:"Agenda de eventos",to:"#inicio-calendario",img:"",mov:""},{t:"Novedades",to:"#inicio-novedades",img:"",mov:""},{t:"Coberturas",to:"#inicio-coberturas",img:"",mov:""}];
 
 // Redes: reemplazá cada link por el de tu cuenta.
 const REDES=[
@@ -126,7 +134,7 @@ const safe=u=>/^https?:\/\//i.test(u||'')?u.trim():'';
 const key=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
 const T=new Date(),today=new Date(T.getFullYear(),T.getMonth(),T.getDate());
 const yes=s=>/^(si|sí|x|1|true)$/i.test((s||'').trim());
-let EV=[],NW=[],mu='',cur=new Date(today.getFullYear(),today.getMonth(),1),sel=null,showAll=false;
+let EV=[],NW=[],CB=[],AF=[],ALLE=[],mu='',cur=new Date(today.getFullYear(),today.getMonth(),1),sel=null,showAll=false;
 
 function csv(t){const r=[];let w=[],c='',q=0;for(let i=0;i<t.length;i++){const h=t[i];
  if(q){if(h=='"'){if(t[i+1]=='"'){c+='"';i++}else q=0}else c+=h}
@@ -137,19 +145,20 @@ function pd(s){s=(s||'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if
  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);return m?new Date(m[3].length==2?2000+ +m[3]:+m[3],m[2]-1,+m[1]):null}
 function objs(t){const r=csv(t),h=r[0].map(x=>x.trim().toLowerCase());return r.slice(1).map(a=>{const o={};h.forEach((k,i)=>o[k]=(a[i]||'').trim());return o})}
 const bEv=t=>objs(t).map(o=>{const d=pd(o.fecha);if(!d||!o.nombre)return null;const m=(o.hora||'').match(/(\d{1,2}):(\d{2})/);
- return{n:o.nombre,d,h:m?m[1].padStart(2,'0')+':'+m[2]:'',l:o.lugar,mu:o.municipio,f:yes(o.destacado),
+ return{n:o.nombre,d,h:m?m[1].padStart(2,'0')+':'+m[2]:'',l:o.lugar,mu:o.municipio,f:yes(o.destacado),g:yes(o.gratis),
  map:safe(o.link_maps)||(o.lugar?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.lugar+' '+o.municipio):''),t:safe(o.link_entradas),img:safe(o.imagen)}}).filter(Boolean);
 const bNw=t=>objs(t).map(o=>o.titulo?{n:o.titulo,img:safe(o.imagen),hi:safe(o.imagen_destacada),u:safe(o.link),d:pd(o.fecha),f:yes(o.destacada)}:null).filter(Boolean);
 
 const dd=n=>new Date(today.getFullYear(),today.getMonth(),today.getDate()+n);
 const demoEv=()=>[[0,'Banda de ejemplo','21:00','Teatro Independencia','Capital',1],[1,'Noche de rock','21:30','Club Central','Godoy Cruz',1],[1,'Festival acústico','18:00','Parque Cívico','Las Heras',0],[2,'DJ set','23:30','Terraza Sur','Guaymallén',0],[4,'Cumbia en vivo','22:00','Salón Cuyano','Maipú',1],[9,'Jazz session','20:30','Bar Vía','Capital',0],[9,'Folklore de verano','21:00','Anfiteatro','Luján de Cuyo',0],[15,'Gran recital','21:00','Arena Mendoza','Capital',1]].map(([n,x,h,l,m,f])=>({n:x,d:dd(n),h,l,mu:m,f:!!f,map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l),t:'#',img:''}));
-const demoNw=()=>Array.from({length:12},(_,i)=>({n:'Novedad de ejemplo '+(i+1),img:'',u:'#',f:i<4}));
+const demoNw=()=>Array.from({length:12},(_,i)=>({n:'Novedad de ejemplo '+(i+1),img:'',u:'#',f:i<4,d:dd(-i*45)}));
+const demoAf=()=>[[5,'Recital en Buenos Aires','21:00','Luna Park','Buenos Aires'],[12,'Show en Córdoba','22:00','Quality Arena','Córdoba']].map(([n,x,h,l,m])=>({n:x,d:dd(n),h,l,mu:m,f:false,g:false,map:'',t:'',img:''}));
 
 const bg=e=>e.img?`style="background-image:url('${esc(e.img)}')"`:'';
 const badge=(d,c)=>`<div class="${c}"><small>${M[d.getMonth()]}</small><b>${d.getDate()}</b></div>`;
-const row=e=>`<button class="row" data-i="${e.id}">${badge(e.d,'dt')}<div><strong>${esc(e.n)}</strong><span>${D[e.d.getDay()]}${e.h?', '+e.h:''} • ${esc(e.l)}</span></div></button>`;
+const row=e=>`<button class="row" data-i="${e.id}">${badge(e.d,'dt')}<div><strong>${esc(e.n)}</strong><span>${D[e.d.getDay()]}${e.h?', '+e.h:''} • ${esc(e.l)}${e.mu?', '+esc(e.mu):''}</span></div></button>`;
 const card=e=>`<button class="cd" data-i="${e.id}"><div class="im" ${bg(e)}>${badge(e.d,'bd')}${e.mu?`<div class="mc">${esc(e.mu)}</div>`:''}</div><strong>${esc(e.n)}</strong><span>${esc(e.l)}</span></button>`;
-const nw=n=>`<a class="nw" href="${esc(n.u||'#')}" target="_blank" rel="noopener"><div class="im" ${bg(n)}></div><strong>${esc(n.n)}</strong></a>`;
+const nw=n=>`<a class="nw" href="${esc(n.u||'#')}" target="_blank" rel="noopener" aria-label="${esc(n.n)}"><div class="im">${n.img?`<img src="${esc(n.img)}" alt="${esc(n.n)}" loading="lazy">`:''}</div></a>`;
 
 function render(){
  const up=EV.filter(e=>e.d>=today),L=up.filter(e=>!mu||e.mu==mu),ms=[...new Set(up.map(e=>e.mu).filter(Boolean))].sort();
@@ -169,39 +178,45 @@ function render(){
  $$('.dl').forEach(x=>x.innerHTML=ds.length?`<strong>${D[sel.getDay()]}, ${sel.getDate()} de ${MF[sel.getMonth()].toLowerCase()}</strong>`+ds.map(row).join(''):'');
  const s=showAll?L:L.slice(0,8);$('#all').innerHTML=s.length?s.map(card).join(''):'<p class="emp">No hay eventos próximos.</p>';
  $('#mr').textContent=L.length>8?(showAll?'Mostrar menos':'Mostrar todo'):'';
- // noticias
- const hs=(NW.filter(n=>n.f).length?NW.filter(n=>n.f):NW).slice(0,5);
- $('#hero').innerHTML=hs.map(n=>`<a class="sl" href="${esc(n.u||'#')}" target="_blank" rel="noopener" style="--b:url('${esc(n.hi||n.img)}')">${n.hi||n.img?`<img class="${n.hi?'':'fb'}" src="${esc(n.hi||n.img)}" alt="">`:''}<div><small>Destacado</small><h2>${esc(n.n)}</h2></div></a>`).join('');
- $('#dots').innerHTML=hs.map((_,i)=>`<b data-s="${i}"></b>`).join('');dots();
+ // coberturas (home y página por año) y eventos afuera
+ $('#ch').innerHTML=CB.slice(0,12).map(nw).join('');
+ const yr={};CB.forEach(n=>{const y=n.d?n.d.getFullYear():'Sin fecha';(yr[y]=yr[y]||[]).push(n)});
+ $('#ca').innerHTML=Object.keys(yr).sort((a,b)=>(+b||0)-(+a||0)).map(y=>`<h2 style="margin:36px 0 14px">${y}</h2><div class="g4">${yr[y].map(nw).join('')}</div>`).join('');
+ $('#af').innerHTML=AF.length?AF.map(row).join(''):'<p class="emp">Todavía no hay eventos cargados.</p>';
  $('#nh').innerHTML=NW.slice(0,12).map(nw).join('');$('#na').innerHTML=NW.map(nw).join('');
 }
 function dots(){const t=$('#hero'),i=Math.round(t.scrollLeft/(t.clientWidth||1));$$('#dots b').forEach((b,j)=>b.classList.toggle('on',i==j))}
-function open(e){$('#sh').innerHTML=`<div class="hr" ${bg(e)}><button class="x" aria-label="Cerrar">×</button>${badge(e.d,'bd')}</div><div class="inf"><h3>${esc(e.n)}</h3>${e.mu?`<span class="tag">${esc(e.mu)}</span>`:''}
+function open(e){$('#sh').innerHTML=`<div class="hr">${e.img?`<img src="${esc(e.img)}" alt="${esc(e.n)}">`:'<div class="ph"></div>'}<button class="x" aria-label="Cerrar">×</button>${badge(e.d,'bd')}</div><div class="inf"><h3>${esc(e.n)}</h3>${e.mu?`<span class="tag">${esc(e.mu)}</span>`:''}
  <p class="meta">${e.d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${e.h?', '+e.h+' h':''}</p>
  <p class="meta"><b style="color:var(--cr)">${esc(e.l)}</b>${e.map?`<br><a href="${esc(e.map)}" target="_blank" rel="noopener">Ver en Google Maps ↗</a>`:''}</p>
- ${e.t?`<div class="buy"><strong>Entradas</strong><a class="btn" href="${esc(e.t)}" target="_blank" rel="noopener">Buscar entradas ↗</a></div>`:''}</div>`;
+ ${e.g||e.t?`<div class="ctr">${e.t?`<a class="btn" href="${esc(e.t)}" target="_blank" rel="noopener">${e.g?'Entrada gratuita':'Comprar entradas'}</a>`:'<span class="btn">Entrada gratuita</span>'}</div>`:''}</div>`;
  $('#md').classList.add('on');document.body.style.overflow='hidden'}
 function close(){$('#md').classList.remove('on');document.body.style.overflow=''}
-function route(){const v=(location.hash||'#inicio').slice(1);$$('.v').forEach(s=>s.classList.toggle('on',s.id=='v-'+(['agenda','novedades','contacto'].includes(v)?v:'inicio')));$('#nv').classList.remove('on');scrollTo(0,0)}
+function hdr(){$('header').style.setProperty('--ha',Math.min(scrollY/220,1))}addEventListener('scroll',hdr,{passive:true});
+function route(){const[v,sec]=(location.hash||'#inicio').slice(1).split('-');$$('.v').forEach(s=>s.classList.toggle('on',s.id=='v-'+(['agenda','novedades','coberturas','contacto'].includes(v)?v:'inicio')));$('#nv').classList.remove('on');const el=sec&&$('#s-'+sec);el?el.scrollIntoView():scrollTo(0,0);hdr()}
 
 document.addEventListener('click',ev=>{const t=ev.target;let b;
  if(t.id=='md'||t.closest('.x'))return close();
  if(t.closest('#mb'))return $('#nv').classList.add('on');
  if(t.closest('#nc')||t.closest('nav a'))return $('#nv').classList.remove('on');
- if(b=t.closest('[data-i]'))return open(EV[+b.dataset.i]);
+ if(b=t.closest('[data-i]'))return open(ALLE[+b.dataset.i]);
  if(b=t.closest('[data-m]')){mu=b.dataset.m;sel=null;return render()}
  if(b=t.closest('[data-d]')){const[y,m,d]=b.dataset.d.split('-').map(Number);sel=new Date(y,m,d);return render()}
  if(b=t.closest('[data-p]')){cur=new Date(cur.getFullYear(),cur.getMonth()+ +b.dataset.p,1);return render()}
  if(b=t.closest('[data-s]'))return $('#hero').scrollTo({left:b.dataset.s*$('#hero').clientWidth,behavior:'smooth'});
- if(t.closest('#mr')){showAll=!showAll;render()}});
+ if(t.closest('#mr')){showAll=!showAll;render()}
+ if(b=t.closest('#afb')){const a=$('#af');a.hidden=!a.hidden;b.textContent=a.hidden?'Ver eventos afuera de Mendoza':'Ocultar eventos afuera de Mendoza'}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){close();$('#nv').classList.remove('on')}});
 addEventListener('hashchange',route);$('#hero').addEventListener('scroll',dots);
 setInterval(()=>{const t=$('#hero');if(!t.children.length||!$('#v-inicio').classList.contains('on'))return;t.scrollTo({left:(Math.round(t.scrollLeft/t.clientWidth)+1)%t.children.length*t.clientWidth,behavior:'smooth'})},6000);
 
 $('#rs').innerHTML=REDES.map(([n,u,p])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}"><svg viewBox="0 0 24 24">${p}</svg></a>`).join('');
+$('#hero').innerHTML=HERO.map(h=>`<a class="sl" href="${esc(h.to)}" style="--b:url('${esc(h.img)}')"><picture>${h.mov?`<source media="(max-width:700px)" srcset="${esc(h.mov)}">`:''}${h.img?`<img src="${esc(h.img)}" alt="${esc(h.t)}">`:''}</picture>${h.t?`<div><small>Ver sección</small><h2>${esc(h.t)}</h2></div>`:''}</a>`).join('');
+$('#dots').innerHTML=HERO.map((_,i)=>`<b data-s="${i}"></b>`).join('');dots();
 const get=u=>fetch(u).then(r=>r.text());
-Promise.all([EVENTOS_URL?get(EVENTOS_URL).then(bEv):demoEv(),NOVEDADES_URL?get(NOVEDADES_URL).then(bNw):demoNw()]).then(([e,n])=>{
- EV=e.sort((a,b)=>a.d-b.d||a.h.localeCompare(b.h));EV.forEach((x,i)=>x.id=i);NW=n.sort((a,b)=>(b.d||0)-(a.d||0));render();route()})
+const srt=a=>a.sort((x,y)=>x.d-y.d||x.h.localeCompare(y.h)),ld=(u,f,d)=>u?get(u).then(f):d,nd=l=>l.sort((x,y)=>(y.d||0)-(x.d||0));
+Promise.all([ld(EVENTOS_URL,bEv,demoEv()),ld(NOVEDADES_URL,bNw,demoNw()),ld(COBERTURAS_URL,bNw,demoNw()),ld(AFUERA_URL,bEv,demoAf())]).then(([e,n,c,a])=>{
+ EV=srt(e);AF=srt(a.filter(x=>x.d>=today));ALLE=EV.concat(AF);ALLE.forEach((x,i)=>x.id=i);NW=nd(n);CB=nd(c);render();route()})
  .catch(()=>{route();$('#wk').innerHTML='<p class="emp">No se pudo cargar. Revisá que las hojas estén publicadas en la web.</p>'});
 route();
 </script></body></html>
