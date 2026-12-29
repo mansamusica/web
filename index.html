@@ -238,8 +238,7 @@ function render(){
  $('#ca').innerHTML=Object.keys(yr).sort((a,b)=>(+b||0)-(+a||0)).map(y=>`<h2 style="margin:36px 0 14px">${y}</h2><div class="g4">${yr[y].map(nw).join('')}</div>`).join('');
  const fh=L.filter(e=>e.f);$('#wk2').innerHTML=fh.length?railH(fh):'';$('#dest').style.display=fh.length?'':'none';
  const Y=Math.max(2027,today.getFullYear()),nY=EV.concat(AFALL).filter(e=>e.d.getFullYear()==Y).length;
- $('#cnt').innerHTML=nY?`<div class="cn"><span>Este ${Y} se han compartido</span><b>${nY}</b><span>evento${nY>1?'s':''}</span></div>`:'';renderA();
- $('#nh').innerHTML=NW.slice(0,12).map(nw).join('');$('#na').innerHTML=byYear(NW);
+$('#cnt').innerHTML=nY?`<div class="cn"><span>En ${Y} se ${nY>1?'han':'ha'} compartido</span><b>${nY}</b><span>evento${nY>1?'s':''} en Mansa Música</span></div>`:'';renderA(); $('#nh').innerHTML=NW.slice(0,12).map(nw).join('');$('#na').innerHTML=byYear(NW);
 }
 function dots(){const t=$('#hero'),i=Math.round(t.scrollLeft/(t.clientWidth||1));$$('#dots b').forEach((b,j)=>b.classList.toggle('on',i==j))}
 function open(e){$('#sh').innerHTML=`<button class="x" aria-label="Cerrar">×</button><div class="hr">${e.img?`<img src="${esc(e.img)}" alt="${esc(e.n)}">`:'<div class="ph"></div>'}${badge(e.d,'bd',e.e)}</div><div class="inf"><h3>${esc(e.n)}</h3>${e.mu?`<span class="tag">${esc(e.mu)}</span>`:''}
