@@ -58,8 +58,8 @@ nav a:hover{color:var(--mo)}nav button{position:absolute;right:20px;top:16px;fon
 .dt small,.bd small{font-size:12px;color:var(--mo)}.dt b,.bd b{font-size:22px}
 .row strong{display:block}.row span,.cd span,.emp{color:var(--mu);font-size:14px}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}.rail .cd{flex:none;width:200px;scroll-snap-align:start}.rail .cd.cdh{width:min(80vw,380px)}.im.h{aspect-ratio:16/9}
-.grid .im{aspect-ratio:4/5}.grid .im:before{content:"";position:absolute;inset:-20px;background:var(--b) center/cover;filter:blur(18px) brightness(.55)}
-.grid .im img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.grid .im{aspect-ratio:4/5}.grid .im:before{display:none}
+.grid .im img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 button.nw{background:none;border:0;padding:0;width:100%;cursor:pointer;color:inherit}.cnt{position:absolute;right:8px;top:8px;background:var(--mo);color:#000;font-weight:800;font-size:12px;border-radius:99px;padding:2px 9px}
 .gg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:70px 14px 24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px 14px}
@@ -93,6 +93,8 @@ footer{max-width:1040px;margin:0 auto;padding:8px 16px 40px;color:var(--mu);font
 .vt2{background:var(--mo);padding:16px 36px;font-size:16px}
 .cn{background:var(--gr);border-radius:12px;max-width:560px;margin:0 auto;padding:32px 20px;text-align:center}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}}
+.yh{font:900 24px/1 "Arial Black",Impact,sans-serif;letter-spacing:-.04em;margin:34px 0 2px;padding-bottom:8px;border-bottom:1px solid #2e2e2e}.yh:first-child{margin-top:0}
+.mh{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mo);margin:18px 0 10px}
 </style></head><body>
 <header><a class="lg" href="#inicio" aria-label="Mansa Música"><img src="logo.svg" alt="Mansa Música"></a><button class="bg" id="mb" aria-label="Menú">☰</button></header>
 <nav id="nv"><button id="nc" aria-label="Cerrar">×</button><a href="#inicio">Inicio</a><a href="#agenda">Agenda</a><a href="#novedades">Novedades</a><a href="#coberturas">Coberturas</a><a href="#contacto">Contacto</a></nav>
@@ -127,7 +129,7 @@ footer{max-width:1040px;margin:0 auto;padding:8px 16px 40px;color:var(--mu);font
 
 <section class="v" id="v-todos"><div class="w"><a class="back" href="#inicio">‹ Volver al inicio</a><a class="back" href="#agenda" style="margin-left:18px">‹ Agenda</a><h1>Todos los eventos</h1><div class="grid" id="all3" style="margin-top:28px"></div></div></section>
 
-<section class="v" id="v-novedades"><div class="w"><a class="back" href="#inicio">‹ Volver al inicio</a><h1>Novedades</h1><div class="g4" id="na" style="margin-top:28px"></div></div></section>
+<section class="v" id="v-novedades"><div class="w"><a class="back" href="#inicio">‹ Volver al inicio</a><h1>Novedades</h1><div id="na" style="margin-top:22px"></div></div></section>
 
 <section class="v" id="v-coberturas"><div class="w"><a class="back" href="#inicio">‹ Volver al inicio</a><h1>Coberturas</h1><div id="ca" style="margin-top:28px"></div></div></section>
 
@@ -215,9 +217,9 @@ const nw=n=>{const im=`<div class="im">${n.img?`<img src="${esc(n.img)}" alt="${
 
 const railH=f=>`<div class="rw"><button class="ar l" data-a="-1" aria-label="Anterior">‹</button><div class="rail">${f.map(cardH).join('')}</div><button class="ar r" data-a="1" aria-label="Siguiente">›</button></div>`;
 function byYear(list){const yr={};list.forEach(n=>{const y=n.d?n.d.getFullYear():'Sin fecha';(yr[y]=yr[y]||[]).push(n)});
- return Object.keys(yr).sort((a,b)=>(+b||0)-(+a||0)).map(y=>{let h=`<h2 style="margin:36px 0 14px">${y}</h2>`;
+ return Object.keys(yr).sort((a,b)=>(+b||0)-(+a||0)).map(y=>{let h=`<div class="yh">${y}</div>`;
   if(+y>=2027){const mm={};yr[y].forEach(n=>(mm[n.d.getMonth()]=mm[n.d.getMonth()]||[]).push(n));
-   h+=Object.keys(mm).sort((a,b)=>b-a).map(m=>`<h3 class="mh">${MF[m]}</h3><div class="g4">${mm[m].map(nw).join('')}</div>`).join('')}
+   h+=Object.keys(mm).sort((a,b)=>b-a).map(m=>`<div class="mh">${MF[m]}</div><div class="g4">${mm[m].map(nw).join('')}</div>`).join('')}
   else h+=`<div class="g4">${yr[y].map(nw).join('')}</div>`;return h}).join('')}
 function render(){
  const up=EV.filter(e=>(e.e||e.d)>=today),L=up.filter(e=>!mu||e.mu==mu),ms=[...new Set(up.map(e=>e.mu).filter(Boolean))].sort();
